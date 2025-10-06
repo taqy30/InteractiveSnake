@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Interactive Snake - Follow Your Cursor">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Interactive Snake - Reptile Follower</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="grid-background"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo-wrapper">
+                <div class="logo-circle">
+                    <svg viewBox="0 0 100 100" class="snake-logo">
+                        <path d="M20,50 Q30,30 50,30 T80,50 Q70,70 50,70 T20,50" fill="none" stroke="white" stroke-width="3"/>
+                        <circle cx="50" cy="40" r="3" fill="white"/>
+                    </svg>
+                </div>
+                <h1>
+                    <span class="glitch" data-text="INTERACTIVE SNAKE">INTERACTIVE SNAKE</span>
+                </h1>
+            </div>
+            <p class="subtitle">
+                Move your cursor and watch the magic happen...
+            </p>
+        </div>
+        
+        <div class="canvas-wrapper">
+            <canvas id="snakeCanvas"></canvas>
+            <div class="canvas-corners">
+                <div class="corner corner-tl"></div>
+                <div class="corner corner-tr"></div>
+                <div class="corner corner-bl"></div>
+                <div class="corner corner-br"></div>
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <div class="stat-item glass-effect">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-label">Length</span>
+                    <span class="stat-value" id="length">25</span>
+                </div>
+            </div>
+            <div class="stat-item glass-effect">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-label">Speed</span>
+                    <span class="stat-value" id="speed">Medium</span>
+                </div>
+            </div>
+            <div class="stat-item glass-effect">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                        <line x1="7" y1="7" x2="7.01" y2="7"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-label">Mode</span>
+                    <span class="stat-value" id="mode">Follow</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn glass-effect" id="speedBtn">
+                <div class="btn-glow"></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polygon points="10 8 16 12 10 16 10 8"/>
+                </svg>
+                <span>Speed</span>
+            </button>
+            <button class="btn glass-effect" id="patternBtn">
+                <div class="btn-glow"></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                </svg>
+                <span>Pattern</span>
+            </button>
+            <button class="btn glass-effect" id="resetBtn">
+                <div class="btn-glow"></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                <span>Reset</span>
+            </button>
+        </div>
+        
+        <div class="instructions glass-effect">
+            <div class="instruction-group">
+                <div class="instruction-item">
+                    <div class="instruction-icon">🖱️</div>
+                    <div class="instruction-text">
+                        <strong>Desktop</strong>
+                        <span>Move mouse to guide snake</span>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-icon">📱</div>
+                    <div class="instruction-text">
+                        <strong>Mobile</strong>
+                        <span>Touch & drag screen</span>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-icon">⚡</div>
+                    <div class="instruction-text">
+                        <strong>Pro Tip</strong>
+                        <span>Try quick movements!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
